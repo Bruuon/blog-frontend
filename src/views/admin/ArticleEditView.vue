@@ -14,13 +14,13 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <el-form-item label="Category">
-          <el-select v-model="form.category" placeholder="Select category" clearable class="w-full">
+          <el-select v-model="form.category" placeholder="Select category" clearable class="w-full" popper-class="category-popper">
             <el-option v-for="cat in categories" :key="cat._id" :label="cat.name" :value="cat._id" />
           </el-select>
         </el-form-item>
 
         <el-form-item label="Status">
-          <el-select v-model="form.status" class="w-full">
+          <el-select v-model="form.status" class="w-full" popper-class="category-popper">
             <el-option label="Draft" value="draft" />
             <el-option label="Published" value="published" />
           </el-select>
@@ -39,11 +39,14 @@
         <MdEditor v-model="form.content" :preview="false" style="height: 500px" />
       </el-form-item>
 
-      <div class="flex gap-3 mt-6">
+      <div class="flex items-center gap-3 mt-6">
         <el-button type="primary" :loading="saving" @click="handleSave">
           {{ isEdit ? 'Update' : 'Create' }}
         </el-button>
-        <el-button @click="$router.push('/admin/articles')">Cancel</el-button>
+        <el-button @click="$router.back()">Cancel</el-button>
+        <router-link to="/" class="text-sm text-gray-500 hover:text-blue-600 no-underline ml-auto">
+          &larr; Back to blog
+        </router-link>
       </div>
     </el-form>
   </div>
@@ -131,3 +134,10 @@ async function handleSave() {
   }
 }
 </script>
+
+<style>
+/* Ensure select dropdowns render above MdEditor overlays */
+.category-popper {
+  z-index: 10000 !important;
+}
+</style>
