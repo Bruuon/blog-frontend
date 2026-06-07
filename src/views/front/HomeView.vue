@@ -136,14 +136,26 @@ const debouncedSearch = useDebounceFn(() => {
   router.push({ name: 'home', query: searchText.value ? { search: searchText.value } : {} })
 }, 300)
 
-// React to browser back/forward or direct URL navigation
+// React to browser back/forward navigating between category routes
 watch(
-  () => [route.name, route.params.name, route.query.search],
-  ([name, categoryName, search]) => {
-    activeCategory.value = (name === 'category' && categoryName) || ''
+  () => route.params.name,
+  (categoryName) => {
+    if (route.name === 'category' || route.name === 'home') {
+      activeCategory.value = (route.name === 'category' && categoryName) || ''
+      currentPage.value = 1
+      loadArticles()
+    }
+  }
+)
+
+watch(
+  () => route.query.search,
+  (search) => {
     searchText.value = search || ''
-    currentPage.value = 1
-    loadArticles()
+    if (route.name === 'home') {
+      currentPage.value = 1
+      loadArticles()
+    }
   }
 )
 
