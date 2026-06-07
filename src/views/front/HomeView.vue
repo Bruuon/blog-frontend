@@ -127,17 +127,25 @@ function setCategory(name) {
   } else {
     router.push({ name: 'home', query: searchText.value ? { search: searchText.value } : {} })
   }
+  loadArticles()
 }
 
 const debouncedSearch = useDebounceFn(() => {
   currentPage.value = 1
+  loadArticles()
   router.push({ name: 'home', query: searchText.value ? { search: searchText.value } : {} })
 }, 300)
 
-watch(() => route.query.search, (val) => {
-  searchText.value = val || ''
-  loadArticles()
-})
+// React to browser back/forward or direct URL navigation
+watch(
+  () => [route.name, route.params.name, route.query.search],
+  ([name, categoryName, search]) => {
+    activeCategory.value = (name === 'category' && categoryName) || ''
+    searchText.value = search || ''
+    currentPage.value = 1
+    loadArticles()
+  }
+)
 
 function onPageChange(page) {
   currentPage.value = page

@@ -24,6 +24,12 @@
             class="px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 w-48"
             @keyup.enter="onSearch"
           />
+          <router-link
+            to="/admin/articles/create"
+            class="bg-blue-600 text-white px-4 py-1.5 rounded-lg text-sm hover:bg-blue-700 transition-colors no-underline"
+          >
+            Write
+          </router-link>
         </nav>
 
         <!-- Mobile hamburger -->
@@ -53,6 +59,13 @@
           class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500"
           @keyup.enter="onSearch"
         />
+        <router-link
+          to="/admin/articles/create"
+          class="block bg-blue-600 text-white text-center px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors no-underline"
+          @click="mobileOpen = false"
+        >
+          Write an Article
+        </router-link>
       </div>
     </header>
 
