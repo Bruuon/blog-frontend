@@ -37,6 +37,11 @@ const router = createRouter({
           component: () => import('@/views/admin/LoginView.vue'),
         },
         {
+          path: 'register',
+          name: 'register',
+          component: () => import('@/views/admin/RegisterView.vue'),
+        },
+        {
           path: '',
           redirect: '/admin/articles',
         },

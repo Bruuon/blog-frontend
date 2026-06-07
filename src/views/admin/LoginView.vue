@@ -15,7 +15,11 @@
           </el-button>
         </el-form-item>
       </el-form>
-      <p v-if="error" class="text-red-500 text-sm text-center">{{ error }}</p>
+      <p v-if="error" class="text-red-500 text-sm text-center mb-3">{{ error }}</p>
+      <p class="text-sm text-center text-gray-500">
+        Don't have an account?
+        <router-link to="/admin/register" class="text-blue-600 no-underline">Sign up</router-link>
+      </p>
     </div>
   </div>
 </template>

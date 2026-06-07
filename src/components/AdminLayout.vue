@@ -22,8 +22,13 @@
 
     <el-container>
       <el-header class="bg-white border-b flex items-center justify-end px-6 h-16">
-        <span class="mr-4 text-gray-600">{{ user?.username }}</span>
-        <el-button text @click="handleLogout">Logout</el-button>
+        <template v-if="authStore.isLoggedIn">
+          <span class="mr-4 text-gray-600">{{ user?.username }}</span>
+          <el-button text @click="handleLogout">Logout</el-button>
+        </template>
+        <router-link v-else to="/" class="text-sm text-blue-600 no-underline">
+          &larr; Back to blog
+        </router-link>
       </el-header>
 
       <el-main class="bg-gray-50">
