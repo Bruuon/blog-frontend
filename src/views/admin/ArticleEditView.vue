@@ -4,6 +4,9 @@
       {{ isEdit ? 'Edit Article' : 'Create Article' }}
     </h2>
 
+    <el-alert v-if="saveError" :title="saveError" type="error" show-icon class="mb-4" @close="saveError = ''" />
+    <el-alert v-if="saveSuccess" title="Saved successfully!" type="success" show-icon class="mb-4" @close="saveSuccess = ''" />
+
     <el-form :model="form" label-position="top" class="max-w-4xl">
       <el-form-item label="Title" required>
         <el-input v-model="form.title" placeholder="Article title" />
@@ -58,6 +61,8 @@ const router = useRouter()
 
 const isEdit = computed(() => !!route.params.id)
 const saving = ref(false)
+const saveError = ref('')
+const saveSuccess = ref(false)
 const categories = ref([])
 const tagsInput = ref('')
 
@@ -89,12 +94,26 @@ onMounted(async () => {
 })
 
 async function handleSave() {
-  if (!form.title || !form.content) return
+  saveError.value = ''
+  saveSuccess.value = false
+
+  if (!form.title.trim()) {
+    saveError.value = 'Title is required'
+    return
+  }
+  if (!form.content.trim()) {
+    saveError.value = 'Content is required'
+    return
+  }
 
   saving.value = true
   try {
     const payload = {
-      ...form,
+      title: form.title,
+      content: form.content,
+      summary: form.summary,
+      category: form.category || undefined,
+      status: form.status,
       tags: tagsInput.value ? tagsInput.value.split(',').map(t => t.trim()).filter(Boolean) : [],
     }
 
@@ -103,7 +122,10 @@ async function handleSave() {
     } else {
       await createArticle(payload)
     }
-    router.push('/admin/articles')
+    saveSuccess.value = true
+    setTimeout(() => router.push('/admin/articles'), 600)
+  } catch (err) {
+    saveError.value = err.response?.data?.message || 'Save failed. Check the console for details.'
   } finally {
     saving.value = false
   }
